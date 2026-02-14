@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bede Bebinam (بده ببینم) 🎬
 
-## Getting Started
+A premium movie recommendation web app powered by **Google Gemini AI** and **TMDB**. Users describe their mood in Persian, and the app returns highly personalized movie suggestions with rich details, trailers, and posters.
 
-First, run the development server:
+## Features ✨
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+-   **Cinematic UI**: Dark, immersive design with animated film grain, neon glows, and glassmorphism cards.
+-   **Hybrid Workflow**:
+    -   **Gemini AI**: Understands complex Persian prompts (e.g., "یه فیلم ترسناک که پایانش باز باشه").
+    -   **TMDB API**: Fetches high-res posters, official ratings, release dates, and YouTube trailers.
+-   **Animations**: Smooth staggered entry animations and modal transitions powered by **Framer Motion**.
+-   **Authentication**: Google Sign-In via **Supabase Auth**.
+-   **Watchlist**: Save movies to your personal list (stored in Supabase).
+-   **Responsive**: Fully optimized for mobile, tablet, and desktop.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Stack 🛠️
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+-   **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
+-   **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+-   **AI**: [Google Generative AI SDK](https://github.com/google/generative-ai-js)
+-   **Database**: [Supabase](https://supabase.com/)
+-   **Fonts**: [Vazirmatn](https://fonts.google.com/specimen/Vazirmatn) (via `next/font/google`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup 🚀
 
-## Learn More
+1.  **Clone the repository**:
+    ```bash
+    git clone https://github.com/your-username/bede-bebinam.git
+    cd bede-bebinam
+    ```
 
-To learn more about Next.js, take a look at the following resources:
+2.  **Install dependencies**:
+    ```bash
+    npm install
+    ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3.  **Environment Variables**:
+    Create a `.env.local` file in the root directory and add your keys:
+    ```bash
+    GEMINI_API_KEY=your_gemini_key
+    TMDB_API_KEY=your_tmdb_key
+    NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+    NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_key
+    ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4.  **Run Development Server**:
+    ```bash
+    npm run dev
+    ```
+    Open [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Deploy easily on [Vercel](https://vercel.com/new). Remember to add the Environment Variables in the Vercel project settings.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+MIT
