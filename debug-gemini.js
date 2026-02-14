@@ -24,7 +24,23 @@ console.log(`🔑 API Key detected: ${apiKey.substring(0, 4)}...${apiKey.slice(-
 
 const genAI = new GoogleGenerativeAI(apiKey);
 
-// 2. Test Models sequentially
+// 2. Check IP Location
+async function checkLocation() {
+    try {
+        console.log("🌍 Checking Network Location...");
+        const response = await fetch("http://ip-api.com/json/");
+        const data = await response.json();
+        console.log(`   ➤ IP: ${data.query}`);
+        console.log(`   ➤ Location: ${data.country} (${data.countryCode})`);
+        if (data.countryCode === "IR") {
+            console.error("   ❌ WARNING: You are connecting from Iran. Google Gemini API is blocked. Please enable a VPN.");
+        }
+    } catch (error) {
+        console.log("   ❌ Could not determine location:", error.message);
+    }
+}
+
+// 3. Test Models sequentially
 const modelsToTest = [
     "gemini-2.0-flash",
     "gemini-1.5-flash",
@@ -33,6 +49,7 @@ const modelsToTest = [
 ];
 
 async function runTests() {
+    await checkLocation();
     console.log("\n🧪 Testing Models Connectivity & Availability:");
 
     for (const modelName of modelsToTest) {
