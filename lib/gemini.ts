@@ -9,7 +9,7 @@ export async function getMovieSuggestions(
     userPrompt: string
 ): Promise<GeminiSuggestion[]> {
     try {
-        const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+        const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
         const systemPrompt = `You are a world-class movie recommendation engine. The user will describe their mood or what they feel like watching in Persian (Farsi). Based on their input, suggest exactly 5 movies that perfectly match their mood.
 
@@ -39,9 +39,15 @@ Example output format:
 
         const suggestions: GeminiSuggestion[] = JSON.parse(jsonMatch[0]);
         return suggestions;
-    } catch (error) {
+    } catch (error: any) {
         console.error("Error calling Gemini API:", error);
-        // Fallback or rethrow depending on desired behavior, for now rethrow so UI shows error
+
+        if (error.status === 429 || (error.message && error.message.includes('429'))) {
+            console.warn("Ratellimit hit. The user needs to wait.");
+            // We can throw a specific error that the UI can catch and display "Server busy, please wait"
+            throw new Error("سرویس شلوغ است. لطفاً یک دقیقه صبر کنید و دوباره تلاش کنید. (محدودیت تعداد درخواست گوگل)");
+        }
+
         throw error;
     }
 }

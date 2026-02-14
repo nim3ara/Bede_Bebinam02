@@ -15,7 +15,7 @@ envContent.split('\n').forEach(line => {
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
 async function testModels() {
-    const models = ["gemini-1.5-flash", "gemini-1.5-pro", "gemini-pro"];
+    const models = ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro", "gemini-pro"];
 
     for (const modelName of models) {
         console.log(`\nTesting ${modelName}...`);
