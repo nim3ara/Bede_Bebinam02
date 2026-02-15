@@ -22,7 +22,7 @@ Example output:
 [{"title": "Inception", "year": "2010", "reason_fa": "اگه دنبال یه فیلمی هستی که ذهنتو به چالش بکشه، اینسپشن دقیقاً همونیه که می‌خوای."}]`;
 
         const model = genAI.getGenerativeModel({
-            model: "gemini-1.5-flash",
+            model: "gemini-flash-latest",
             systemInstruction: systemPrompt,
             generationConfig: {
                 responseMimeType: "application/json",
