@@ -17,6 +17,67 @@ export default function Home() {
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
+  // Typewriter effect state
+  const [displayText, setDisplayText] = useState("");
+  const [placeholderIndex, setPlaceholderIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
+
+  const placeholders = [
+    "یه فیلم حال خوب کن که تو فضای بازه و جایزه های زیادی گرفته ...",
+    "یه سریال حال خوب کن واسه آموزش زبان ساده باشه و پر مخاطب شبیه فرندز...",
+    "یه مستند راجع به کهکشانها و فضا که تصاویر خیره‌کننده داشته باشه...",
+    "یه فیلم ترسناک که جامپ اسکر نداشته باشه و بیشتر اتمسفریک باشه...",
+    "یه انیمیشن کوتاه و بامزه که مناسب بچه‌ها باشه و مفهوم دوستی رو یاد بده...",
+    "فیلم‌های جدیدی که زندایا توش بازی کرده و امتیاز بالایی داره ...",
+    "یه داستانی داشته باشه که طرف بیکار میشه بعد سالها و...",
+    "یه فیلم واقعی که به مرده خیانت میشه، و از دید روانشناسی راهکار میده...",
+    "فیلم‌هایی که امسال اسکار گرفتن و به فارسی دوبله شده باشن",
+    "یه فیلم درام که در مورد سفر در زمان باشه و پایانش غافلگیرکننده باشه",
+    "یه کمدی سیاه که در مورد سیاست باشه و خیلی خنده دار باشه",
+    "یه فیلم اکشن که بدلکاری‌هاش واقعی باشه مثل جان ویک",
+    "یه مستند جنایی واقعی که در مورد یه پرونده حل نشده باشه",
+    "یه انیمه سینمایی با طراحی‌های خیره کننده شبیه کارهای استودیو جیبلی",
+    "یه فیلم کلاسیک سیاه و سفید که دیدنش برای هر عشق سینمایی واجبه",
+    "یه فیلم علمی تخیلی که در مورد هوش مصنوعی و آینده بشر باشه",
+    "یه فیلم بیوگرافی در مورد یه هنرمند که زندگی سختی داشته",
+    "یه فیلم معمایی که تا لحظه آخر نشه حدس زد قاتل کیه",
+    "یه فیلم در مورد آشپزی و رستوران که آدمو گشنه کنه",
+    "یه فیلم فانتزی با موجودات عجیب و غریب و دنیای متفاوت",
+  ];
+
+  const genres = [
+    "اکشن", "کمدی", "درام", "ترسناک", "علمی تخیلی",
+    "عاشقانه", "مستند", "انیمیشن", "ماجراجویی", "فانتزی",
+    "جنایی", "معمایی", "هیجان انگیز", "تاریخی", "بیوگرافی",
+    "موزیکال", "جنگی", "وسترن", "خانوادگی", "ورزشی",
+    "فلسفی", "روانشناختی", "ابرقهرمانی", "سیاسی", "نوجوانی",
+    "کودکانه", "رزمی", "ورزشی", "حماسی", "نوآر", "سایبرپانک", "کمدی سیاه"
+  ];
+
+  useEffect(() => {
+    let timer: NodeJS.Timeout;
+    const currentFullText = placeholders[placeholderIndex];
+
+    if (isDeleting) {
+      // Quick clear: set to empty immediately after pause
+      setDisplayText("");
+      setIsDeleting(false);
+      setPlaceholderIndex((prev) => (prev + 1) % placeholders.length);
+      return;
+    } else {
+      timer = setTimeout(() => {
+        setDisplayText(currentFullText.substring(0, displayText.length + 1));
+      }, 50); // Faster typing speed
+    }
+
+    if (!isDeleting && displayText === currentFullText) {
+      timer = setTimeout(() => setIsDeleting(true), 5000);
+    }
+
+    return () => clearTimeout(timer);
+  }, [displayText, isDeleting, placeholderIndex]);
+
   useEffect(() => {
     // Auto-focus the input on mount
     const timer = setTimeout(() => {
@@ -60,19 +121,6 @@ export default function Home() {
     <div className="min-h-screen relative">
       <Header />
 
-      {/* ─── Ambient Background Blobs ──── */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div
-          className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full 
-                        bg-purple-900/10 blur-[120px] animate-pulse"
-          style={{ animationDuration: "8s" }}
-        />
-        <div
-          className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full 
-                        bg-cyan-900/8 blur-[100px] animate-pulse"
-          style={{ animationDuration: "12s", animationDelay: "4s" }}
-        />
-      </div>
 
       {/* ─── Hero Section ──────────────── */}
       <main className="relative z-10">
@@ -121,7 +169,7 @@ export default function Home() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="چه مودی داری؟"
+                placeholder={displayText}
                 disabled={loading}
                 className="glass-input w-full px-6 py-4 sm:py-5 rounded-2xl
                            text-white text-base sm:text-lg text-right
@@ -167,26 +215,70 @@ export default function Home() {
                 className="flex flex-wrap justify-center gap-2 mt-6"
               >
                 {[
-                  "حوصلم تنگه، یه فیلم هیجانی",
-                  "امشب عاشقانه می‌خوام",
-                  "یه چیز ترسناک بذار",
-                  "فیلم فکری و ذهنی",
-                ].map((chip) => (
-                  <button
-                    key={chip}
-                    onClick={() => {
-                      setQuery(chip);
-                      inputRef.current?.focus();
-                    }}
-                    className="px-4 py-2 rounded-xl text-xs
-                               bg-white/[0.03] border border-white/[0.06]
-                               text-white/30 hover:text-white/60 
-                               hover:bg-white/[0.06] hover:border-white/10
-                               transition-all duration-300"
-                  >
-                    {chip}
-                  </button>
-                ))}
+                  "هر چی جدیدتر بهتر",
+                  "امتیاز بالا باشه",
+                  "از اون معروفهایی که جایزه گرفته",
+                  "دوبله شده باشه",
+                ].map((chip) => {
+                  const isActive = query.includes(chip);
+                  return (
+                    <button
+                      key={chip}
+                      onClick={() => {
+                        setQuery(prev => {
+                          if (prev.includes(chip)) {
+                            return prev.replace(new RegExp(`,?\\s*${chip}`), "").replace(/^,\s*/, "").trim();
+                          } else {
+                            return prev ? `${prev}, ${chip}` : chip;
+                          }
+                        });
+                        inputRef.current?.focus();
+                      }}
+                      className={`px-4 py-2 rounded-xl text-xs transition-all duration-300 border
+                                 ${isActive
+                          ? "bg-purple-600/20 border-purple-500/50 text-purple-200"
+                          : "bg-white/[0.03] border-white/[0.06] text-white/30 hover:text-white/60 hover:bg-white/[0.06] hover:border-white/10"
+                        }`}
+                    >
+                      {chip}
+                    </button>
+                  );
+                })}
+              </motion.div>
+            )}
+
+            {/* Genre Selection */}
+            {!hasSearched && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.2, duration: 0.8 }}
+                className="mt-12 w-full"
+              >
+                <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
+                  {genres.map((genre) => {
+                    const isSelected = selectedGenres.includes(genre);
+                    return (
+                      <button
+                        key={genre}
+                        onClick={() => {
+                          setSelectedGenres(prev =>
+                            isSelected
+                              ? prev.filter(g => g !== genre)
+                              : [...prev, genre]
+                          );
+                        }}
+                        className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 transform
+                                   ${isSelected
+                            ? "bg-purple-600 text-white shadow-lg shadow-purple-600/30 scale-105 border-purple-500"
+                            : "bg-white/[0.03] text-white/40 border border-white/[0.06] hover:bg-white/[0.08] hover:text-white/60 hover:scale-102"
+                          } border`}
+                      >
+                        {genre}
+                      </button>
+                    );
+                  })}
+                </div>
               </motion.div>
             )}
           </motion.div>
