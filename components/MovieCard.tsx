@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { EnrichedMovie } from "@/lib/types";
 import { getImageUrl } from "@/lib/tmdb";
-import { createClient } from "@/lib/supabase/client";
+import { useWatchlist } from "@/lib/context/WatchlistContext";
 import TrailerModal from "./TrailerModal";
 
 interface MovieCardProps {
@@ -14,46 +14,20 @@ interface MovieCardProps {
 
 export default function MovieCard({ movie, index }: MovieCardProps) {
     const [trailerOpen, setTrailerOpen] = useState(false);
-    const [saved, setSaved] = useState(false);
+    const { watchlistIds, addToWatchlist, removeFromWatchlist } = useWatchlist();
     const [saving, setSaving] = useState(false);
+
+    const isSaved = watchlistIds.includes(movie.id);
 
     const posterUrl = getImageUrl(movie.poster_path, "w500");
     const backdropUrl = getImageUrl(movie.backdrop_path, "w1280");
 
-    const handleSaveToWatchlist = async () => {
+    const handleToggleWatchlist = async () => {
         setSaving(true);
-        try {
-            const supabase = createClient();
-            const {
-                data: { user },
-            } = await supabase.auth.getUser();
-
-            if (!user) {
-                alert("لطفاً ابتدا وارد شوید");
-                setSaving(false);
-                return;
-            }
-
-            const { error } = await supabase.from("watchlist").insert({
-                user_id: user.id,
-                movie_id: movie.id,
-                title: movie.title,
-                poster_path: movie.poster_path,
-                vote_average: movie.vote_average,
-            });
-
-            if (error) {
-                if (error.code === "23505") {
-                    // Duplicate
-                    setSaved(true);
-                } else {
-                    console.error("Error saving to watchlist:", error);
-                }
-            } else {
-                setSaved(true);
-            }
-        } catch (err) {
-            console.error("Error saving to watchlist:", err);
+        if (isSaved) {
+            await removeFromWatchlist(movie.id);
+        } else {
+            await addToWatchlist(movie);
         }
         setSaving(false);
     };
@@ -103,14 +77,14 @@ export default function MovieCard({ movie, index }: MovieCardProps) {
                                 {/* Gradient overlay */}
                                 <div
                                     className="absolute inset-0 
-                              bg-gradient-to-t from-black/60 via-transparent to-transparent 
-                              sm:bg-gradient-to-l sm:from-[#050505] sm:via-transparent"
+                               bg-gradient-to-t from-black/60 via-transparent to-transparent 
+                               sm:bg-gradient-to-l sm:from-[#050505] sm:via-transparent"
                                 />
                             </div>
                         ) : (
                             <div
                                 className="aspect-[2/3] sm:h-full bg-white/5 
-                              flex items-center justify-center"
+                               flex items-center justify-center"
                             >
                                 <svg
                                     className="w-12 h-12 text-white/10"
@@ -126,8 +100,8 @@ export default function MovieCard({ movie, index }: MovieCardProps) {
                         {movie.vote_average > 0 && (
                             <div
                                 className="absolute top-3 right-3 sm:top-auto sm:bottom-3
-                              flex items-center gap-1 px-2.5 py-1 rounded-lg
-                              bg-black/60 backdrop-blur-md border border-white/10"
+                               flex items-center gap-1 px-2.5 py-1 rounded-lg
+                               bg-black/60 backdrop-blur-md border border-white/10"
                             >
                                 <svg
                                     className="w-3.5 h-3.5 text-yellow-400"
@@ -206,16 +180,16 @@ export default function MovieCard({ movie, index }: MovieCardProps) {
 
                             {/* Save to Watchlist */}
                             <button
-                                onClick={handleSaveToWatchlist}
-                                disabled={saved || saving}
+                                onClick={handleToggleWatchlist}
+                                disabled={saving}
                                 className={`flex items-center gap-2 px-4 py-2 rounded-xl
-                           text-xs font-medium transition-all duration-300
-                           ${saved
+                                           text-xs font-medium transition-all duration-300
+                                           ${isSaved
                                         ? "bg-emerald-500/10 border border-emerald-500/20 text-emerald-400"
                                         : "bg-white/5 border border-white/10 text-white/50 hover:bg-white/10 hover:text-white/80"
                                     }`}
                             >
-                                {saved ? (
+                                {isSaved ? (
                                     <svg
                                         className="w-4 h-4"
                                         fill="currentColor"
@@ -242,7 +216,7 @@ export default function MovieCard({ movie, index }: MovieCardProps) {
                                         />
                                     </svg>
                                 )}
-                                {saving ? "..." : saved ? "ذخیره شد" : "ذخیره"}
+                                {saving ? "..." : isSaved ? "ذخیره شد" : "ذخیره"}
                             </button>
                         </div>
                     </div>

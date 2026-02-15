@@ -1,0 +1,20 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <rect width="512" height="512" fill="#050505" rx="60" />
+                
+    <style>
+        .neon-purple { stroke: #a855f7; stroke-width: 4; fill: none; filter: drop-shadow(0 0 5px #a855f7); }
+        .neon-cyan { stroke: #22d3ee; stroke-width: 4; fill: none; filter: drop-shadow(0 0 5px #22d3ee); }
+        .fill-cyan { fill: #22d3ee; stroke: none; filter: drop-shadow(0 0 8px #22d3ee); }
+        .glass { fill: rgba(255, 255, 255, 0.05); stroke: rgba(255, 255, 255, 0.1); stroke-width: 1; }
+        .text { font-family: sans-serif; fill: #ededed; font-weight: bold; }
+    </style>
+
+                <!-- Portal Lens -->
+                <circle class="neon-purple" cx="256" cy="256" r="180" stroke-dasharray="20 10" />
+                <circle class="neon-cyan" cx="256" cy="256" r="140" stroke-width="2" />
+                <circle class="glass" cx="256" cy="256" r="140" />
+                <circle class="neon-purple" cx="256" cy="256" r="60" />
+                <path class="fill-cyan" d="M256,220 L260,200 L256,180 L252,200 Z" opacity="0.8">
+                    <animateTransform attributeName="transform" type="rotate" from="0 256 256" to="360 256 256" dur="5s" repeatCount="indefinite" />
+                </path>
+            </svg>

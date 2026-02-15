@@ -1,0 +1,17 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <rect width="512" height="512" fill="#050505" rx="60" />
+                
+    <style>
+        .neon-purple { stroke: #a855f7; stroke-width: 4; fill: none; filter: drop-shadow(0 0 5px #a855f7); }
+        .neon-cyan { stroke: #22d3ee; stroke-width: 4; fill: none; filter: drop-shadow(0 0 5px #22d3ee); }
+        .fill-cyan { fill: #22d3ee; stroke: none; filter: drop-shadow(0 0 8px #22d3ee); }
+        .glass { fill: rgba(255, 255, 255, 0.05); stroke: rgba(255, 255, 255, 0.1); stroke-width: 1; }
+        .text { font-family: sans-serif; fill: #ededed; font-weight: bold; }
+    </style>
+
+                <!-- Eye -->
+                <path class="neon-purple" d="M100,256 Q256,100 412,256 Q256,412 100,256 Z" stroke-linecap="round" />
+                <circle class="neon-cyan" cx="256" cy="256" r="80" />
+                <!-- Play Pupil -->
+                <path class="fill-cyan" d="M240,220 L290,256 L240,292 Z" />
+            </svg>

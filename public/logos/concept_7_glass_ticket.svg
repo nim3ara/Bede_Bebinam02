@@ -1,0 +1,17 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <rect width="512" height="512" fill="#050505" rx="60" />
+                
+    <style>
+        .neon-purple { stroke: #a855f7; stroke-width: 4; fill: none; filter: drop-shadow(0 0 5px #a855f7); }
+        .neon-cyan { stroke: #22d3ee; stroke-width: 4; fill: none; filter: drop-shadow(0 0 5px #22d3ee); }
+        .fill-cyan { fill: #22d3ee; stroke: none; filter: drop-shadow(0 0 8px #22d3ee); }
+        .glass { fill: rgba(255, 255, 255, 0.05); stroke: rgba(255, 255, 255, 0.1); stroke-width: 1; }
+        .text { font-family: sans-serif; fill: #ededed; font-weight: bold; }
+    </style>
+
+                <!-- Ticket Shape -->
+                <path class="glass" d="M150,150 L362,150 L362,220 A20,20 0 0,0 362,260 L362,362 L150,362 L150,260 A20,20 0 0,0 150,220 L150,150 Z" />
+                <path class="neon-purple" d="M150,150 L362,150 L362,220 A20,20 0 0,0 362,260 L362,362 L150,362 L150,260 A20,20 0 0,0 150,220 L150,150 Z" />
+                <!-- Play Icon inside -->
+                <path class="fill-cyan" d="M230,220 L290,256 L230,292 Z" />
+            </svg>

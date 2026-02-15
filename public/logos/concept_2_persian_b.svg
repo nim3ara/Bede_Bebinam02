@@ -1,0 +1,20 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <rect width="512" height="512" fill="#050505" rx="60" />
+                
+    <style>
+        .neon-purple { stroke: #a855f7; stroke-width: 4; fill: none; filter: drop-shadow(0 0 5px #a855f7); }
+        .neon-cyan { stroke: #22d3ee; stroke-width: 4; fill: none; filter: drop-shadow(0 0 5px #22d3ee); }
+        .fill-cyan { fill: #22d3ee; stroke: none; filter: drop-shadow(0 0 8px #22d3ee); }
+        .glass { fill: rgba(255, 255, 255, 0.05); stroke: rgba(255, 255, 255, 0.1); stroke-width: 1; }
+        .text { font-family: sans-serif; fill: #ededed; font-weight: bold; }
+    </style>
+
+                <!-- Stylized B (Persian Ba) -->
+                <path class="neon-purple" d="M350,200 Q350,300 150,300" stroke-linecap="round" />
+                <!-- Dot -->
+                <circle class="fill-cyan" cx="250" cy="350" r="20" />
+                <!-- Film Strip effects on the curve -->
+                <rect x="330" y="210" width="10" height="10" fill="#22d3ee" opacity="0.8" />
+                <rect x="330" y="240" width="10" height="10" fill="#22d3ee" opacity="0.8" />
+                <rect x="320" y="270" width="10" height="10" fill="#22d3ee" opacity="0.8" />
+            </svg>

@@ -21,8 +21,34 @@ export default function AuthButton() {
 
         const {
             data: { subscription },
-        } = supabase.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) => {
+        } = supabase.auth.onAuthStateChange(async (_event: AuthChangeEvent, session: Session | null) => {
             setUser(session?.user ?? null);
+
+            if (session?.user) {
+                // Sync guest watchlist to Supabase
+                const localData = localStorage.getItem("guest_watchlist");
+                if (localData) {
+                    try {
+                        const list = JSON.parse(localData);
+                        if (list.length > 0) {
+                            for (const movie of list) {
+                                await supabase.from("watchlist").insert({
+                                    user_id: session.user.id,
+                                    movie_id: movie.id,
+                                    title: movie.title,
+                                    poster_path: movie.poster_path,
+                                    vote_average: movie.vote_average,
+                                });
+                            }
+                            localStorage.removeItem("guest_watchlist");
+                            // Optionally refresh the page or state
+                            window.dispatchEvent(new Event("watchlist-synced"));
+                        }
+                    } catch (e) {
+                        console.error("Error syncing watchlist", e);
+                    }
+                }
+            }
         });
 
         return () => subscription.unsubscribe();
